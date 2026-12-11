@@ -3,7 +3,7 @@ SET DATEFIRST 1;
 USE P_418_Import;
 GO
 
-CREATE PROCEDURE sp_InsertSchedule
+ALTER PROCEDURE sp_InsertSchedule
 		@group_name			AS	NVARCHAR(10),
 		@discipline_name	AS	NVARCHAR(150),
 		@teacher_name		AS	NVARCHAR(50),
@@ -18,22 +18,17 @@ BEGIN
 	--DECLARE @start_date		AS	DATE		= N'2025-03-03';
 	DECLARE @start_time			AS	TIME		= (SELECT start_time FROM Groups WHERE group_id=@group);
 
-	DECLARE @lesson_number		AS	TINYINT		= 0;
+	DECLARE @lesson_number		AS	TINYINT		=			0;
 	DECLARE @date				AS	DATE		= @start_date;
 	DECLARE	@time				AS	TIME		= @start_time;
 
 	WHILE @lesson_number < @number_of_lessons
 	BEGIN
-			PRINT (FORMATMESSAGE(N'%i	%s %s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
-			INSERT Schedule		([group], discipline, teacher, [date], [time], [spent])
-			VALUES				(@group, @discipline, @teacher, @date, @time, 1);
-			SET @lesson_number	= @lesson_number+1;
-			SET @time			= DATEADD(MINUTE, 95, @time);
-		
-			PRINT (FORMATMESSAGE(N'%i	%s %s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
-			INSERT Schedule		([group], discipline, teacher, [date], [time], [spent])
-			VALUES				(@group, @discipline, @teacher, @date, @time, 1);
-			SET @lesson_number	= @lesson_number+1;
+			--PRINT (FORMATMESSAGE(N'%i	%s %s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
+			
+			EXEC sp_InsertLesson @group, @discipline, @teacher, @date, @time OUTPUT, @lesson_number OUTPUT;
+			EXEC sp_InsertLesson @group, @discipline, @teacher, @date, @time OUTPUT, @lesson_number OUTPUT;
+
 			SET @date			= DATEADD(DAY, IIF(DATEPART(WEEKDAY, @date)=5, 3, 2), @date);
 			SET @time			= @start_time;
 	END
