@@ -18,14 +18,15 @@ BEGIN
 	--DECLARE @start_date		AS	DATE		= N'2025-03-03';
 	DECLARE @start_time			AS	TIME		= (SELECT start_time FROM Groups WHERE group_id=@group);
 
-	DECLARE @lesson_number		AS	TINYINT		=			0;
+	DECLARE @lesson_number		AS	TINYINT		= 
+	(SELECT COUNT(lesson_id) FROM Schedule WHERE [group]=@group AND discipline=@discipline);
 	DECLARE @date				AS	DATE		= @start_date;
 	DECLARE	@time				AS	TIME		= @start_time;
 
 	WHILE @lesson_number < @number_of_lessons
 	BEGIN
 			--PRINT (FORMATMESSAGE(N'%i	%s %s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
-			
+			--INSERT Schedule							 ([group], discipline, teacher, [date], [time],[spent])
 			EXEC sp_InsertLesson @group, @discipline, @teacher, @date, @time OUTPUT, @lesson_number OUTPUT;
 			EXEC sp_InsertLesson @group, @discipline, @teacher, @date, @time OUTPUT, @lesson_number OUTPUT;
 

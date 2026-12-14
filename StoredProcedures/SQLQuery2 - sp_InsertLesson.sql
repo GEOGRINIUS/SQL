@@ -12,9 +12,9 @@ ALTER PROCEDURE sp_InsertLesson
 	@lesson_number	AS	TINYINT		OUTPUT
 AS
 BEGIN
-	PRINT (FORMATMESSAGE(N'%i	%s %s %s',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8))));
---	INSERT Schedule		([group], discipline, teacher, [date], [time], [spent])
---	VALUES				(@group, @discipline, @teacher, @date, @time, 1);
+	PRINT (FORMATMESSAGE(N'%i	%s %s %s %i',@lesson_number, DATENAME(WEEKDAY, @date), CAST(@date AS NCHAR(10)), CAST(@time AS NCHAR(8)), @discipline));
+	INSERT Schedule		([group], discipline, teacher, [date], [time], [spent])
+	VALUES				(@group, @discipline, @teacher, @date, @time, 1);
 	SET @lesson_number	= @lesson_number+1;
 	SET @time			= DATEADD(MINUTE, 95, @time);
 END
