@@ -9,5 +9,5 @@ BEGIN
 	DECLARE @start_date		AS	DATE		=	DATEFROMPARTS (@years, 03, 08);
 	DECLARE @weekday		AS	TINYINT		=	DATEPART(WEEKDAY, @start_date);
 	SET		@start_date		=	DATEADD(DAY, -3, @start_date);
-	RETURN @start_date;
+	RETURN  @start_date;
 END

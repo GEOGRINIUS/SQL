@@ -14,3 +14,4 @@ PRINT dbo.GetSummerHolidaysStartDate (2023);
 PRINT dbo.Get23thFebraryHolidaysStar (2023);
 PRINT dbo.Get8thMarthHolidaysDate	 (2023);
 PRINT dbo.GetTheMayHolidaysDate		 (2023);
+PRINT dbo.GetFasterDate				 (2027);
