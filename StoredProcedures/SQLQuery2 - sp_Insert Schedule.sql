@@ -4,9 +4,9 @@ USE P_418_Import;
 GO
 
 ALTER PROCEDURE sp_InsertSchedule
-		@group_name			AS	NVARCHAR(10),
+		@group_name			AS	NVARCHAR (10),
 		@discipline_name	AS	NVARCHAR(150),
-		@teacher_name		AS	NVARCHAR(50),
+		@teacher_name		AS	NVARCHAR (50),
 		@start_date			AS	DATE = N'1900-01-01'	
 AS
 BEGIN

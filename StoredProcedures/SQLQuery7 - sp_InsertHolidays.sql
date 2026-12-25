@@ -1,5 +1,5 @@
 --SQLQuery7 - sp_InsertHolidays.sql
-SET DATEFIRST 1;
+SET DATEFIRST  1;
 USE P_418_Import;
 GO
 
